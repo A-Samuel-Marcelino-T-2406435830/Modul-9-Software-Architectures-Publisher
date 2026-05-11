@@ -8,3 +8,13 @@
 Running RabbitMQ:
 ![RabbitMQ](assets/images/running-rabbitMQ.png)
 
+Making a connection:
+![connection](assets/images/connection-rabbitMQ.png)
+
+Terminal capture:
+![terminal](assets/images/terminal.png)
+
+The left window shows the publisher's code build. When it ran, the publisher connects with the message broker (RabbitMQ) and sends the 5 UserCreatedEventMessage events into the queue. After that, the publisher's job is done. The program's exiting is shown in the left terminal, in which it turns back to regular terminal prompt, indicating the publisher is not running anymore.
+
+The right window shows the subscriber which is still running. The subscriber actively listens to the broker. It monitors the user_created in the RabbitMQ queue. As soon as the publisher sends the 5 events to the queue, the subscriber picked them up and processed them one by one. It can be seen in the terminal in which it prints out "In Samuel's ... "2406435830-Amir" ... " and so on until Emir.
+
