@@ -18,3 +18,6 @@ The left window shows the publisher's code build. When it ran, the publisher con
 
 The right window shows the subscriber which is still running. The subscriber actively listens to the broker. It monitors the user_created in the RabbitMQ queue. As soon as the publisher sends the 5 events to the queue, the subscriber picked them up and processed them one by one. It can be seen in the terminal in which it prints out "In Samuel's ... "2406435830-Amir" ... " and so on until Emir.
 
+------
+![cons-ack](assets/images/cons-ack.png)
+The spikes shown in the graph indicates the "Consumer Ack" as shown in the RabbitMQ interface. It is also known as consumer acknowledgement, which means the subscriber successfuly receives and processes an event from the queue. When this happens, the subscriber sends an acknowledgement signal back to RabbitMQ, hence the spike in the graph. From the picture above, it shows that it peaked at 3 acknowledgements per second. 
